@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Why Fieldbox keeps photographic decisions and derived proofs separate from verified archive originals.">
+  <title>Decisions Change. Originals Do Not. — Field Notes</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z' fill='none' stroke='%234f8ef7' stroke-width='11' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%234f8ef7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/field-notes/field-notes.css">
+  <link rel="stylesheet" href="/site-shell.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><div class="logo-mark"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z" stroke="currentColor" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="50" r="15" fill="currentColor"/></svg></div><div class="wordmark">Fieldbox Backup<span>3 · 2 · 1 Backup</span></div></a>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/faq.html">How it works</a><a class="active" href="/field-notes/" aria-current="page">Field Notes</a><a href="/pro.html">Pro</a></nav>
+  </header>
+  <main>
+    <a class="back-link" href="/field-notes/">← All Field Notes</a>
+    <header class="article-header">
+      <p class="label">Field Notes · Review design</p>
+      <h1>Decisions Change. Originals Do Not.</h1>
+      <p class="standfirst">A photograph can move from unflagged to picked, receive four stars, lose a color tag, and become a client proof. None of those decisions should rewrite the verified archive original.</p>
+      <div class="meta"><span>Alessandro Casagli</span><span><time datetime="2026-10-16">October 16, 2026</time></span><span>5 min read</span></div>
+    </header>
+    <article class="article-body">
+      <p>The first review often happens while the location is still fresh in my mind. I remember which expression worked, which frame needs comparison, and which photograph the client noticed on the back of the camera. If I record those decisions in the field, I should not have to reconstruct all of them later.</p>
+      <p>Those decisions are useful, but they are not part of the original photograph. A rating can change. A color can mean something different on the next job. A reject can become a pick after another look. The copied camera file and the SHA-256 evidence recorded during backup have a different role.</p>
+      <p class="principle">The archive preserves what was copied. The review records what we currently think about it.</p>
+
+      <h2>Mutable decisions need their own identity</h2>
+      <p>Fieldbox stores picks, rejects, star ratings, and named color tags separately from archive bytes. Decisions belong to a specific occurrence in a specific session. A repeated filename on another card is not assumed to be the same photograph.</p>
+      <p>This lets the session support batch changes, filtering, comparison, undo, and later revisions without changing the verified original. The photograph can remain exactly as copied while its working meaning evolves.</p>
+
+      <h2>The first pass should travel with the session</h2>
+      <p>Fieldbox can publish supported decisions to a session endpoint and read later changes back. Supported image formats can also use selection-only XMP sidecars for stars and named colors. The original media file remains untouched.</p>
+      <p>Synchronization is not permission to guess. If Fieldbox sees different choices, it presents the alternatives. It can recommend the newer choice when the recorded order is clear. When it cannot establish an order, the photographer chooses.</p>
+      <p>Desktop applications must be configured to read and write the applicable sidecars to participate. Fieldbox does not claim that every editor or file format has the same metadata behavior.</p>
+
+      <h2>A proof is a new output, not a smaller original</h2>
+      <p>Fieldbox Pro can create sized sRGB JPEG proofs from selected photographs. A proof may include text or logo watermarking and may omit source photo metadata by default. RAW proofs use the preview available inside the RAW file; Fieldbox does not reconstruct adjustments made in a desktop editor.</p>
+      <p>The proof package records what was selected and what Fieldbox generated. Its output hashes describe the generated files. They do not replace the source hashes or turn the proofs into archive copies.</p>
+
+      <h2>Delivery should preserve the distinction</h2>
+      <p>A contact sheet is a visual overview. A JPEG proof is a derived review file. A working copy is prepared for another application. External Drive Handoff copies verified archive originals. Giving each output a clear name keeps the recipient from having to infer what they received.</p>
+      <p>The same separation protects Backup Status. A proof package on the same device is useful, but it is not another independent copy of the verified session and does not count as offsite storage.</p>
+
+      <h2>The workflow moves forward without blurring the record</h2>
+      <p>Fieldbox began with verified field backup. Review and delivery extend that workflow because they use the session that already exists. They do not change the rule at the center of the archive.</p>
+      <p>Selections can change. Proofs can be regenerated. Client needs can evolve. The verified originals remain the reference point.</p>
+    </article>
+  </main>
+  <footer class="site-footer"><p>&copy; 2026 ZANZAN, LLC &nbsp;·&nbsp; <a href="/">Fieldbox Backup</a> &nbsp;·&nbsp; <a href="/faq.html">FAQ</a> &nbsp;·&nbsp; <a href="/field-notes/">Field Notes</a> &nbsp;·&nbsp; <a href="/pro.html">Pro</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms</a> &nbsp;·&nbsp; <a href="mailto:support@fieldbox.app">Contact</a></p></footer>
+</body>
+</html>
