@@ -37,6 +37,11 @@
   text-decoration: none;
 }
 
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .site-nav a.active {
   color: var(--accent);
   box-shadow: inset 0 -1px 0 var(--accent);

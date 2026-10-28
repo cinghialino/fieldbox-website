@@ -7,6 +7,10 @@
   <title>Fieldbox Backup for iPhone and iPad</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z' fill='none' stroke='%234f8ef7' stroke-width='11' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%234f8ef7'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/homepage.css">
+  <style>
+    html, body { overflow-x: clip; }
+    a:focus-visible { outline: 3px solid var(--blue-soft); outline-offset: 4px; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -28,7 +32,7 @@
       <div class="hero-copy">
         <p class="eyebrow">Leave the laptop behind</p>
         <h1>Get the shoot backed up before you leave.</h1>
-        <p class="lede">Bring a camera card onto the iPhone or iPad already in your bag. Fieldbox keeps every file at full resolution, checks each copy, and can send another copy to your own storage.</p>
+        <p class="lede">Connect a camera card to the iPhone or iPad already in your bag. Fieldbox copies selected files at full resolution, compares source and local SHA-256 values, and can send another copy to your storage.</p>
         <div class="hero-actions">
           <a class="app-store-badge" href="https://apps.apple.com/us/app/fieldbox-backup/id6781406490" aria-label="Download Fieldbox Backup on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1787356800" alt="Download on the App Store" width="246" height="82"></a>
           <a class="text-action" href="#workflow">See the workflow <span aria-hidden="true">↓</span></a>
@@ -36,13 +40,13 @@
         <p class="availability">No Fieldbox account required. The source card remains untouched.</p>
       </div>
       <figure class="hero-visual">
-        <img src="/assets/images/product/current/app-store/iphone-transfer-complete.webp?v=caa415e" alt="Fieldbox confirming that 18 selected files were verified on the iPhone and upload-confirmed in the cloud" width="738" height="1600" fetchpriority="high">
+        <img src="/assets/images/product/current/app-store/iphone-transfer-complete.webp?v=20261028b140" alt="Fieldbox reporting a completed iPhone transfer with every selected file verified and an additional endpoint confirmed" width="738" height="1600" fetchpriority="high">
       </figure>
     </section>
 
     <section class="highlights" aria-label="Fieldbox highlights">
       <article><strong>Keep every detail</strong><span>Full resolution, with capture information intact</span></article>
-      <article><strong>Know every file arrived</strong><span>Each imported copy is checked against the card</span></article>
+      <article><strong>See what was verified</strong><span>Source and local SHA-256 values are compared</span></article>
       <article><strong>Your storage</strong><span>Keep another copy in your cloud or NAS</span></article>
       <article><strong>Start the first pass</strong><span>PRO brings picks, ratings, tags and comparison</span></article>
       <article><strong>Deliver sooner</strong><span>PRO adds proofs, contact sheets and drive handoff</span></article>
@@ -51,12 +55,12 @@
     <section class="workflow-intro" id="workflow">
       <p class="eyebrow">One shoot. Fewer disconnected jobs.</p>
       <h2>Back up now. Start choosing keepers while the shoot is fresh.</h2>
-      <p>Fieldbox carries the shoot from the camera card to a checked copy, another backup, your first decisions, and the next thing a client needs.</p>
+      <p>One session carries the shoot from the card to a verified archive, additional copies, first selects, and client-ready output.</p>
     </section>
 
     <section class="before-after" aria-label="Typical workflow compared with Fieldbox">
       <div class="workflow-side before">
-        <p class="side-label">The usual field workflow</p>
+        <p class="side-label">The usual on-location workflow</p>
         <ol>
           <li><span>01</span><strong>Copy with Files</strong><small>Wait for the progress bar</small></li>
           <li><span>02</span><strong>Check manually</strong><small>Compare folders and counts</small></li>
@@ -69,7 +73,7 @@
         <p class="side-label">With Fieldbox</p>
         <div class="workflow-brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 86.4 29v42L50 92 13.6 71V29Z" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"/><circle cx="50" cy="50" r="15" fill="currentColor"/></svg><span>One connected session</span></div>
         <ol>
-          <li><span>01</span><strong>Review</strong></li>
+          <li><span>01</span><strong>Scan</strong></li>
           <li><span>02</span><strong>Copy</strong></li>
           <li><span>03</span><strong>Verify</strong></li>
           <li><span>04</span><strong>Replicate</strong></li>
@@ -84,22 +88,22 @@
       <div class="chapter-copy">
         <p class="chapter-number">01 / Back up and verify</p>
         <h2>Keep every detail.</h2>
-        <p>Full-resolution files keep the capture dates, camera settings, and location already stored in them. Fieldbox checks every imported copy against the card before adding it to your archive.</p>
+        <p>Files remain at full resolution with their embedded capture information. Fieldbox compares each copied file’s SHA-256 value with its source before adding it to the archive.</p>
         <ul>
           <li>Combine several cards in one named session</li>
           <li>See selected, previously verified and excluded files</li>
           <li>Resume recorded progress only after the source is matched again</li>
         </ul>
       </div>
-      <figure class="chapter-art poster-art"><img src="/assets/images/product/current/app-store/ipad-transfer-complete.webp" alt="Fieldbox transfer report on iPad showing scanned, selected and verified files" width="1200" height="1600" loading="lazy"></figure>
+      <figure class="chapter-art poster-art"><img src="/assets/images/product/current/app-store/ipad-transfer-complete.webp?v=20261028b140" alt="Fieldbox transfer report on iPad showing scanned, selected and SHA-256-verified files with an additional endpoint confirmed" width="1200" height="1600" loading="lazy"></figure>
     </section>
 
     <section class="chapter chapter-endpoints">
-      <figure class="chapter-art phone-art"><img src="/assets/images/product/current/app-store/iphone-multi-cloud.webp" alt="Fieldbox Control Room showing several connected cloud endpoints" width="738" height="1600" loading="lazy"></figure>
+      <figure class="chapter-art phone-art"><img src="/assets/images/product/current/app-store/iphone-multi-cloud.webp?v=20261028b140" alt="Fieldbox Control Room showing Dropbox, Google Drive, and OneDrive endpoints in one view" width="738" height="1600" loading="lazy"></figure>
       <div class="chapter-copy">
         <p class="chapter-number">02 / Build more copies</p>
         <h2>Keep another copy somewhere else.</h2>
-        <p>Send the complete shoot to storage you already use. Fieldbox shows which copies have finished so you can leave with a clear picture of what is on your device and what is elsewhere.</p>
+        <p>Send the complete session to storage you already use. Fieldbox keeps each endpoint’s copy state and confirmation method visible without hosting your media.</p>
         <div class="inline-tier"><span>Fieldbox</span><p>Back up to your cloud storage or NAS</p></div>
         <div class="inline-tier pro"><span>Pro</span><p>Back up to several services at once, or an external drive</p></div>
         <a class="inline-link" href="/field-notes/a-backup-endpoint-is-not-a-client-handoff/">Why an endpoint and a handoff are different <span aria-hidden="true">→</span></a>
@@ -110,21 +114,19 @@
       <div class="chapter-copy">
         <p class="chapter-number">03 / Review while it is fresh</p>
         <h2>Start choosing keepers before you get home.</h2>
-        <p>With PRO, pick and reject, compare similar shots side by side, and organize the strongest frames with star ratings and named color tags. Apply decisions to several photos at once. The files in your archive stay unchanged.</p>
-        <p>Fieldbox can synchronize supported decisions with session endpoints. When choices differ, it asks which result to keep instead of silently replacing one.</p>
+        <p>With PRO, pick and reject, compare similar shots, apply ratings and named color tags, and update several photos at once. Decisions stay separate from archive originals and can synchronize with supported session endpoints; conflicts require your choice.</p>
         <div class="decision-demo" aria-label="Example photographic decisions"><span class="pick">Pick</span><span class="stars">★★★★☆</span><span class="tag">Orange</span></div>
         <a class="inline-link" href="/field-notes/decisions-change-originals-do-not/">Why decisions and archive files stay separate <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="chapter-art review-art"><img src="/assets/images/product/current/app-store/ipad-review-share.webp" alt="Fieldbox session review on iPad with photographs selected for the next step" width="1200" height="1600" loading="lazy"></figure>
+      <figure class="chapter-art review-art"><img src="/assets/images/product/current/app-store/ipad-review-share.webp?v=20261028b140" alt="Fieldbox session review on iPad with six photographs selected and batch actions available" width="1200" height="1600" loading="lazy"></figure>
     </section>
 
     <section class="chapter chapter-deliver" id="pro">
-      <figure class="chapter-art contact-art"><img src="/assets/images/product/current/app-store/ipad-contact-sheet.webp" alt="Fieldbox contact sheet editor showing a photographic grid and layout controls" width="1200" height="1600" loading="lazy"></figure>
+      <figure class="chapter-art contact-art"><img src="/assets/images/product/current/app-store/ipad-contact-sheet.webp?v=20261028b140" alt="Fieldbox contact sheet editor on iPad showing a photographic grid, layout controls, and PDF or JPEG output" width="1200" height="1600" loading="lazy"></figure>
       <div class="chapter-copy">
         <p class="chapter-number">04 / Prepare the next step <span class="pro-pill">Pro</span></p>
         <h2>Give the client something useful sooner.</h2>
-        <p>Create ready-to-review JPEG proofs or put the shoot into a reusable PDF or JPEG contact sheet. These new files remain separate from the files in your archive.</p>
-        <p>When the client needs the full-resolution files, External Drive Handoff copies one or more sessions to an attached drive and checks every copy.</p>
+        <p>Create JPEG proofs, PDF or JPEG contact sheets, or a full-resolution External Drive Handoff. Every output remains separate from the archive; drive handoff compares each copied file with the archive record.</p>
         <ul>
           <li>JPEG proofs and working copies</li>
           <li>Contact sheets from sessions or external folders</li>
@@ -135,9 +137,9 @@
 
     <section class="ownership" id="privacy">
       <div class="ownership-heading">
-        <p class="eyebrow">Private by design · Ready offline</p>
-        <h2>Fieldbox is private. Your files are yours.</h2>
-        <p>Back up and verify without an internet connection or a Fieldbox account. Your media stays on your device and goes only to the storage you choose.</p>
+        <p class="eyebrow">Privacy-minded · Ready offline</p>
+        <h2>Fieldbox does not host your media.</h2>
+        <p>Back up and verify without an internet connection or a Fieldbox account. The archive stays on your device, and additional copies go directly to storage you choose.</p>
       </div>
       <div class="ownership-grid">
         <article>
@@ -152,8 +154,8 @@
         </article>
         <article>
           <span>03</span>
-          <h3>Keep credentials on your device.</h3>
-          <p>Provider credentials are stored in the iOS Keychain and used only to connect to the endpoint you configured. Anonymous Usage Data contains no media or filenames and can be turned off.</p>
+          <h3>Control what Fieldbox shares.</h3>
+          <p>Provider credentials stay in the iOS Keychain. Help Improve Fieldbox is optional, excludes media, filenames, paths, hashes, accounts, and device identifiers, and can be turned off in Settings.</p>
           <a class="inline-link" href="/privacy.html">Read the privacy details <span aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -162,9 +164,9 @@
     <section class="situations">
       <div class="section-heading"><p class="eyebrow">Built for the way the day ends</p><h2>The last frame is rarely the last job.</h2></div>
       <div class="situation-grid">
-        <article><span>Commercial · Event · Wedding</span><h3>The crew is packing. The client already wants to see something.</h3><p>Combine cards in one session, make a first pass, and prepare proofs or a full-resolution handoff while the shoot is still fresh.</p><ul><li>Multi-card sessions</li><li>Persistent decisions</li><li>Proofs and handoff with Pro</li></ul></article>
-        <article><span>Travel · Wildlife · Landscape</span><h3>The laptop stayed home. The card does not have to remain alone.</h3><p>Copy to the iPhone or iPad in your bag, verify the result offline, and add cloud, NAS or connected storage when it is available.</p><ul><li>Offline local backup</li><li>Source card untouched</li><li>Additional endpoints</li></ul></article>
-        <article><span>Small crews · Productions</span><h3>Several people need one clear view of the shoot.</h3><p>Keep the session’s copy state together, use consistent review decisions, and prepare the next deliverable without rebuilding the job from folders.</p><ul><li>Current copy inventory</li><li>Decision synchronization</li><li>Repeatable outputs</li></ul></article>
+        <article><span>Commercial · Event · Wedding</span><h3>The crew is packing. The client already wants a first look.</h3><ul><li>Multi-card sessions</li><li>Persistent decisions</li><li>Proofs and handoff with PRO</li></ul></article>
+        <article><span>Travel · Wildlife · Landscape</span><h3>The laptop stayed home. The card does not have to remain the only copy.</h3><ul><li>Offline local verification</li><li>Source card untouched</li><li>Additional endpoints when connected</li></ul></article>
+        <article><span>Small crews · Productions</span><h3>Everyone needs the same view of the shoot.</h3><ul><li>Current copy inventory</li><li>Decision synchronization</li><li>Repeatable outputs</li></ul></article>
       </div>
     </section>
 
@@ -188,7 +190,7 @@
     <section class="final-cta">
       <p class="eyebrow">Fieldbox Backup</p>
       <h2>The card is full. Your next copy can start here.</h2>
-      <p>Back up with the iPhone or iPad already in your bag, keep the state of the shoot visible, and arrive at the next step with more work already done.</p>
+      <p>Connect the card, verify the local copy, and keep the next step visible.</p>
       <a class="app-store-badge" href="https://apps.apple.com/us/app/fieldbox-backup/id6781406490" aria-label="Download Fieldbox Backup on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1787356800" alt="Download on the App Store" width="246" height="82" loading="lazy"></a>
     </section>
   </main>
