@@ -1,51 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Why Fieldbox keeps partial coverage visible but counts only independently complete session copies.">
-  <title>Completeness Is All or Nothing — Field Notes</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z' fill='none' stroke='%234f8ef7' stroke-width='11' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%234f8ef7'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/field-notes/field-notes.css">
-  <link rel="stylesheet" href="/site-shell.css">
-  <!-- Editorial source: ADR-0003. Decision conceived: 2026-06-22. Product reviewed: 2026-08-03. -->
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="/">
-      <div class="logo-mark">
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z" stroke="currentColor" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
-          <circle cx="50" cy="50" r="15" fill="currentColor"/>
-        </svg>
-      </div>
-      <div class="wordmark">Fieldbox Backup<span>3 · 2 · 1 Backup</span></div>
-    </a>
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="/">Home</a>
-      <a href="/faq.html">How it works</a>
-      <a class="active" href="/field-notes/" aria-current="page">Field Notes</a>
-      <a href="/pro.html">Pro</a>
-    </nav>
-  </header>
-
-  <main>
-    <a class="back-link" href="/field-notes/">← All Field Notes</a>
-    <header class="article-header">
-      <p class="label">Field Notes · Copy accounting</p>
-      <h1>Completeness Is All or Nothing</h1>
-      <p class="standfirst">Partial copies are valuable and worth showing. But if no single location contains the whole session, Fieldbox cannot honestly count one complete copy there.</p>
-      <div class="meta"><span>Alessandro Casagli</span><span><time datetime="2026-06-22">June 22, 2026</time></span><span>8 min read</span></div>
-    </header>
-
-    <article class="article-body">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Understand partial uploads across multiple destinations."><title>When is a copy complete? · Fieldbox</title><link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/base.css"><link rel="stylesheet" href="../../assets/location.css"><link rel="stylesheet" href="../../assets/site.css"><link rel="canonical" href="https://fieldbox.app/field-notes/completeness-is-all-or-nothing/"></head><body id="top" class="guide"><main><div class="cover texthead"><header class="shell"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="">Fieldbox</a><nav id="links" aria-label="Main"><a href="../../features.html">Features</a><a class="howLink" href="../../index.html#how">How it works</a><a href="../../pro.html" >Fieldbox Pro</a><a href="../../index.html#pricing" >Pricing</a><a href="../../faq.html" >Support</a></nav><a class="get" href="https://apps.apple.com/us/app/fieldbox-backup/id6781406490">Get Fieldbox <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><button type="button" class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"></button></header><div class="shell heading"><div class="kicker"><a href="../index.html">← All guides</a></div><h1>When is a copy complete?</h1><p class="lead">Partial copies are valuable and worth showing. But if no single location contains the whole session, Fieldbox cannot honestly count one complete copy there.</p><div class="meta"><span>Alessandro Casagli</span><span><time datetime="2026-06-22">June 22, 2026</time></span><span>8 min read</span></div></div></div><div class="shell columns"><aside class="topics"><div class="kicker">On this page</div><a href="#part-1">The location has to stand on its own</a><a href="#part-2">The active endpoint is not the truth</a><a href="#part-3">The same principle reaches back to the source</a><a href="#part-4">Three, two, and one are outputs</a><a href="#part-5">Why the strictness matters</a><a href="#part-6">The boundary of the claim</a><a href="#part-7">Completeness is deliberately boring</a></aside><div class="reading"><article class="article-body">
       <p>Imagine a session with three cards. The first has reached one provider, the second has reached another, and the third is still only on the device. Every file may exist somewhere, yet no provider can return the session on its own.</p>
       <p>It is tempting to add those fragments together. The arithmetic reaches 100 percent, but the operational reality does not. If either provider becomes unavailable, the assembled whole disappears with it.</p>
       <p>That distinction produced one of Fieldbox’s central accounting rules: a copy has to exist as a complete, independently usable unit before the app counts it as one copy.</p>
 
       <p class="principle">Coverage can be partial. A complete copy cannot.</p>
 
-      <h2>The location has to stand on its own</h2>
+      <h2 id="part-1">The location has to stand on its own</h2>
       <p>Fieldbox evaluates each configured endpoint separately. A provider counts as a complete copy only when that provider has confirmed every transfer in the session using the evidence method available for that service. To satisfy the offsite leg, that complete provider must also count as offsite; a same-site endpoint can be complete without being offsite.</p>
       <p>This remains true even when multiple partial providers collectively contain all the files. They are still useful endpoints. Fieldbox shows their progress and names what each one holds. It simply does not invent a complete provider that does not exist.</p>
 
@@ -57,7 +17,7 @@
 
       <p>The labels in that example are intentionally unglamorous. Partial does not mean useless, and complete does not mean permanent. They describe coverage of the session as Fieldbox currently records it.</p>
 
-      <h2>The active endpoint is not the truth</h2>
+      <h2 id="part-2">The active endpoint is not the truth</h2>
       <p>An early interface risk was tying backup status to whichever endpoint happened to be selected for the next upload. That would make a completed copy appear to vanish when someone switched to another provider.</p>
       <p>The accepted rule looks across every connection instead. If one provider holds the whole session, Fieldbox can name it as complete regardless of which endpoint is active now. Upload intent and current copy inventory are separate facts.</p>
 
@@ -74,12 +34,12 @@
         </section>
       </div>
 
-      <h2>The same principle reaches back to the source</h2>
+      <h2 id="part-3">The same principle reaches back to the source</h2>
       <p>Source coverage introduced a continuous measurement into the same model. A later complete, read-only scan might observe 811 of 824 originals previously attributed to one source. Reporting 98.4 percent is more informative than reducing the source to “present” or “missing.”</p>
       <p>But the copy count remains binary. If thirteen attributed originals are absent from that observation, the source cannot reconstruct the session inventory it is supposed to represent. It remains a valuable partial source, but it does not count as one complete current copy.</p>
       <p>This later source model did not change the earlier completeness decision. It applied the same principle to better evidence: show the fraction, but count a copy only when the location stands on its own.</p>
 
-      <h2>Three, two, and one are outputs</h2>
+      <h2 id="part-4">Three, two, and one are outputs</h2>
       <p>Fieldbox uses complete copies to evaluate its defined 3-2-1 inventory. The device must currently hold every verified file. At least one complete confirmed provider must be offsite. The third current copy comes from either the complete source or, after the user marks the source card as formatted, a second independently confirmed provider.</p>
       <p>Those conditions are not a slogan applied after the fact. They are outputs of the copy inventory. If a local file disappears, source coverage becomes partial, or provider coverage no longer spans the whole session, the assessment changes.</p>
 
@@ -89,35 +49,18 @@
         <li>A third complete current copy is independently accounted for.</li>
       </ul>
 
-      <h2>Why the strictness matters</h2>
+      <h2 id="part-5">Why the strictness matters</h2>
       <p>A more generous interface could award reassuring badges sooner. It could add provider fragments together, count a mostly complete card, or preserve a green state from an earlier success screen. Each shortcut would make the display easier to satisfy and harder to defend.</p>
       <p>The stricter rule can mean waiting longer for a complete state. It can also expose inconvenient gaps. That is the point. Fieldbox is most useful when it distinguishes progress from completion rather than allowing one to impersonate the other.</p>
 
       <div class="boundary">
-        <h2>The boundary of the claim</h2>
+        <h2 id="part-6">The boundary of the claim</h2>
         <p>A complete copy means the current Fieldbox inventory attributes the whole verified session to one independently usable location under its recorded evidence method. It does not guarantee that the location will remain available or that provider confirmation proves permanent integrity.</p>
       </div>
 
-      <h2>Completeness is deliberately boring</h2>
+      <h2 id="part-7">Completeness is deliberately boring</h2>
       <p>There is no confidence score and no weighted average. A location either contains the whole inventory or it does not. The surrounding evidence can be rich, with percentages, timestamps, and provider methods, while the final unit stays simple.</p>
       <p>That simplicity makes the rest of the product easier to reason about. One provider means one provider. One source means one source. One copy means the entire session exists there, not that its pieces could theoretically be gathered from several places if every dependency cooperated.</p>
 
-      <p class="editorial-note"><strong>About Field Notes:</strong> This essay explains a Fieldbox product decision first established on June 22, 2026 and extended to observed source coverage on August 2, 2026. It is not a technical specification or a guarantee of future availability. Editorial source: ADR-0003. Last reviewed against the product on August 3, 2026.</p>
-    </article>
-  </main>
-
-  <footer class="site-footer">
-    <p>
-      &copy; 2026 ZANZAN, LLC &nbsp;·&nbsp;
-      <a href="/">Fieldbox Backup</a> &nbsp;·&nbsp;
-      <a href="/faq.html">FAQ</a> &nbsp;·&nbsp;
-      <a href="/field-notes/">Field Notes</a> &nbsp;·&nbsp;
-      <a href="/pro.html">Pro</a> &nbsp;·&nbsp;
-      <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-      <a href="/terms.html">Terms</a> &nbsp;·&nbsp;
-      <a href="https://www.instagram.com/fieldbox.app/" rel="me noopener noreferrer" target="_blank">Instagram</a> &nbsp;·&nbsp;
-      <a href="mailto:support@fieldbox.app">Contact</a>
-    </p>
-  </footer>
-</body>
-</html>
+      <p class="editorial-note"><strong>About this guide.</strong> This essay explains a Fieldbox product decision first established on June 22, 2026 and extended to observed source coverage on August 2, 2026. It is not a technical specification or a guarantee of future availability. Editorial source: ADR-0003. Last reviewed against the product on August 3, 2026.</p>
+    </article><div class="next"><span class="kicker">Read next</span><a class="more" href="../the-threshold-of-the-archive/index.html">What enters the archive <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></div></div></main><footer class="shell"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="">Fieldbox</a><a href="../../faq.html#devices">Compatibility</a><a href="../../faq-details.html">Verification</a><a href="../index.html">Guides</a><a href="../../faq.html">Support</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="mailto:support@fieldbox.app">Contact</a></footer><script src="../../assets/menu.js"></script><script src="../../assets/site.js"></script></body></html>

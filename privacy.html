@@ -1,204 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="How Fieldbox handles media, storage credentials, Apple Photos access, optional improvement data, and purchase attribution.">
-  <title>Privacy Policy — Fieldbox Backup</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z' fill='none' stroke='%234f8ef7' stroke-width='11' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%234f8ef7'/%3E%3C/svg%3E">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:      #0a0a0b;
-      --surface: #141416;
-      --border:  #232327;
-      --text:    #f0f0f2;
-      --muted:   #8a8a90;
-      --accent:  #4f8ef7;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      padding: 40px 24px 0;
-      max-width: 680px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .wordmark {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      color: var(--text);
-      text-transform: uppercase;
-    }
-
-    .wordmark a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-
-    .logo-mark { width: 30px; height: 30px; color: var(--accent); flex-shrink: 0; }
-
-    .logo-mark svg { width: 100%; height: 100%; display: block; }
-
-    .wordmark span {
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-      display: block;
-      margin-top: 2px;
-    }
-
-    main {
-      flex: 1;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 64px 24px 80px;
-      width: 100%;
-    }
-
-    .label {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: 28px;
-      font-weight: 500;
-      letter-spacing: -0.3px;
-      margin-bottom: 8px;
-    }
-
-    .updated {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 48px;
-    }
-
-    section {
-      margin-bottom: 40px;
-    }
-
-    h2 {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    p {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
-    p:last-child { margin-bottom: 0; }
-
-    ul {
-      margin: 8px 0 12px 0;
-      padding-left: 0;
-      list-style: none;
-    }
-
-    ul li {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text);
-      padding: 4px 0 4px 20px;
-      position: relative;
-    }
-
-    ul li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--muted);
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover { text-decoration: underline; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px;
-      text-align: center;
-    }
-
-    footer p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-    }
-
-    footer a:hover { color: var(--text); }
-  </style>
-  <link rel="stylesheet" href="/site-shell.css">
-</head>
-<body>
-
-  <header class="site-header">
-    <a class="brand" href="/">
-      <div class="logo-mark">
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z" stroke="currentColor" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
-          <circle cx="50" cy="50" r="15" fill="currentColor"/>
-        </svg>
-      </div>
-      <div class="wordmark">
-        Fieldbox Backup
-        <span>3 · 2 · 1 Backup</span>
-      </div>
-    </a>
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="/">Home</a>
-      <a href="/faq.html">How it works</a>
-      <a href="/field-notes/">Field Notes</a>
-      <a href="/pro.html">Pro</a>
-    </nav>
-  </header>
-
-  <main>
-    <p class="label">Legal</p>
-    <h1>Privacy Policy</h1>
-    <p class="updated">Effective date: October 28, 2026</p>
-
-    <section>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Privacy Policy"><title>Privacy Policy · Fieldbox</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/location.css"><link rel="stylesheet" href="assets/site.css"><link rel="canonical" href="https://fieldbox.app/privacy.html"></head><body id="top" class="legal"><main><div class="cover plain"><header class="shell"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Fieldbox</a><nav id="links" aria-label="Main"><a href="features.html">Features</a><a class="howLink" href="index.html#how">How it works</a><a href="pro.html" >Fieldbox Pro</a><a href="index.html#pricing" >Pricing</a><a href="faq.html" >Support</a></nav><a class="get" href="https://apps.apple.com/us/app/fieldbox-backup/id6781406490">Get Fieldbox <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><button type="button" class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"></button></header><div class="shell heading"><div class="kicker">Legal</div><h1>Privacy Policy</h1><p class="lead">Effective date: October 28, 2026</p></div></div><div class="shell columns"><aside class="topics"><div class="kicker">On this page</div><a href="#part-1">Overview</a><a href="#part-2">Data the App Accesses</a><a href="#part-3">Google Drive</a><a href="#part-4">Dropbox</a><a href="#part-5">Microsoft OneDrive</a><a href="#part-6">Backblaze B2 / S3-Compatible Storage</a><a href="#part-7">NAS (WebDAV)</a><a href="#part-8">Optional Improvement Data and Purchase Attribution</a><a href="#part-9">Apple Private iCloud Storage</a><a href="#part-10">Data the App Does Not Collect</a><a href="#part-11">Data Retention</a><a href="#testflight">TestFlight Applications</a><a href="#part-13">Creator Campaign Data</a><a href="#part-14">Security</a><a href="#part-15">Children's Privacy</a><a href="#part-16">Changes to This Policy</a><a href="#part-17">Contact</a></aside><div class="reading"><section id="part-1">
       <h2>Overview</h2>
       <p>Fieldbox Backup ("the app", "we", "us") is a professional media backup application for iOS and iPadOS developed by ZANZAN, LLC. This policy explains what data the app accesses, what information may be submitted through a Fieldbox creator campaign or TestFlight application, how that information is used, and your rights.</p>
       <p>Fieldbox does not host your media and does not require a Fieldbox account for card backup. Media stays in the app-managed archive on your device and in storage accounts or drives you choose. Filenames, paths, hashes, session details, cloud credentials, and transaction identifiers are not included in optional improvement reports.</p>
-    </section>
-
-    <section>
+    </section><section id="part-2">
       <h2>Data the App Accesses</h2>
       <p>Fieldbox Backup accesses only the following data, solely to perform the backup functions you initiate:</p>
       <ul>
@@ -207,9 +11,7 @@
         <li><strong>Your cloud storage accounts</strong> — when you configure a cloud endpoint, the app uploads your backed-up files to that account. See the sections below for each provider.</li>
         <li><strong>Apple Photos</strong> — only when you start a Photos backup, offload, restore, preview, or save workflow. Full Photos access is required for backup and offload selection so Apple Photos can supply every chosen original and edited resource. Removal remains a separate user action confirmed by Apple Photos.</li>
       </ul>
-    </section>
-
-    <section>
+    </section><section id="part-3">
       <h2>Google Drive</h2>
       <p>When you connect Google Drive, Fieldbox Backup requests limited, app-scoped access. This grants the app access <strong>only to files and folders that Fieldbox Backup itself creates</strong> — it cannot read any other files in your Google Drive.</p>
       <p>Specifically, the app:</p>
@@ -220,30 +22,20 @@
         <li>Can remove cloud files only through the app's deliberate Cloud Browser deletion action; turning off session backup pauses future uploads and keeps existing copies</li>
       </ul>
       <p>Fieldbox Backup does not read, modify, or delete any file in your Google Drive that it did not create. Your Google account credentials are stored securely in the iOS Keychain on your device and are never transmitted to us.</p>
-    </section>
-
-    <section>
+    </section><section id="part-4">
       <h2>Dropbox</h2>
       <p>When you connect Dropbox, Fieldbox Backup uses App Folder access — an isolated folder named <strong>Fieldbox Backup</strong> inside your Dropbox <code>Apps/</code> directory. The app can only read and write within that folder. It cannot access any other part of your Dropbox.</p>
-    </section>
-
-    <section>
+    </section><section id="part-5">
       <h2>Microsoft OneDrive</h2>
       <p>When you connect OneDrive, Fieldbox Backup requests limited, app-scoped access. This grants the app access <strong>only to its own dedicated app folder</strong> in your OneDrive — it cannot read, modify, or delete any other file in your account.</p>
       <p>Your Microsoft account credentials are stored securely in the iOS Keychain on your device and are never transmitted to us.</p>
-    </section>
-
-    <section>
+    </section><section id="part-6">
       <h2>Backblaze B2 / S3-Compatible Storage</h2>
       <p>When you configure an S3-compatible endpoint (Backblaze B2, Wasabi, Cloudflare R2, etc.), you provide your own access credentials. The app uses those credentials solely to upload, verify, and delete files in the bucket you specify. Credentials are stored in the iOS Keychain and never leave your device.</p>
-    </section>
-
-    <section>
+    </section><section id="part-7">
       <h2>NAS (WebDAV)</h2>
       <p>When you configure your own NAS or WebDAV server as an endpoint, you provide the server address and your own credentials. The app uses those credentials solely to upload, verify, and delete files in the folder you specify on your server. Connections require HTTPS. Credentials are stored in the iOS Keychain and are sent only to the server you configured.</p>
-    </section>
-
-    <section>
+    </section><section id="part-8">
       <h2>Optional Improvement Data and Purchase Attribution</h2>
       <p>Help Improve Fieldbox is on by default and disclosed in the first-run walkthrough, where you can turn it off before finishing. You can inspect or change it later in Settings. When enabled, Fieldbox combines approved counters on your device and sends accumulated summaries when the app opens or returns to the foreground.</p>
       <p>Usage summaries can contain the schema version, calendar week, app version, iOS major version, device class, coarse file-count and size ranges, verified completion ranges, broad device-family and storage bands, provider kinds, whether cellular uploads were allowed, whether a cloud upload began on cellular, and counters for completed or failed scans, imports, restores, cloud-provider operations, and S3-compatible multipart uploads.</p>
@@ -251,14 +43,10 @@
       <p>Reports do not include a persistent device or user identifier, media, filenames, paths, hashes, card or session identity, transaction identifiers, camera details, exact device model or storage values, account information or provider endpoints, Wi-Fi names, credentials, exact file counts, exact sizes, exact times, locations, raw errors, advertising identifiers, or contact information. Because there is no stable identifier, reports are not designed to follow one device or person across weeks.</p>
       <p>Summaries are sent to <code>telemetry.fieldbox.app</code>, a Fieldbox-controlled Cloudflare Worker. The receiver validates a fixed allowlist and stores only approved summary fields in Cloudflare Workers Analytics Engine. The Worker is configured not to read or store IP addresses or other request metadata, and Worker observability is disabled. Cloudflare necessarily processes network requests to provide and secure its service under its own <a href="https://www.cloudflare.com/privacypolicy/">Privacy Policy</a>.</p>
       <p>Turning Help Improve Fieldbox off clears unsent usage and purchase summaries. Unsent reports expire within 30 days, and local attribution and purchase deduplication expire after 90 days. Accepted usage summaries follow Workers Analytics Engine's fixed three-month retention period. Aggregate purchase counts are retained for 24 months and reported only in finalized monthly groups with at least five observations, with additional suppression for small groups. These limits do not guarantee anonymity, and already received aggregates cannot be individually removed.</p>
-    </section>
-
-    <section>
+    </section><section id="part-9">
       <h2>Apple Private iCloud Storage</h2>
       <p>Fieldbox may use Apple's private iCloud key-value service to keep the number of free verified imports used across devices signed in to the same Apple Account. If you deliberately create an iCloud Settings Backup, Fieldbox also stores one setup snapshot in the app's private CloudKit database. That snapshot contains app preferences, camera profiles, and memory-card details. Provider inventory and configuration, credentials, device identity, trust settings, signing keys, media, archives, sessions, and cloud copies never enter the snapshot. iCloud is not a Fieldbox backup endpoint or restore source.</p>
-    </section>
-
-    <section>
+    </section><section id="part-10">
       <h2>Data the App Does Not Collect</h2>
       <ul>
         <li>No automatic crash reports sent to Fieldbox</li>
@@ -267,61 +55,29 @@
         <li>No background Photos-library access for a backup, offload, restore, preview, or save workflow you did not initiate</li>
         <li>No sale of personal data, cross-app tracking, or behaviorally targeted advertising</li>
       </ul>
-    </section>
-
-    <section>
+    </section><section id="part-11">
       <h2>Data Retention</h2>
       <p>Local archive files remain in Fieldbox's app-managed container until you delete them through the app or remove the app and its data. Exported copies remain at the endpoints you selected. Cloud copies remain in your cloud account until you remove them through Fieldbox or through your provider. Optional improvement reports and aggregates follow the retention described above.</p>
-    </section>
-
-    <section id="testflight">
+    </section><section id="testflight">
       <h2>TestFlight Applications</h2>
       <p>If you previously applied for the Fieldbox 1.8 beta, we collected your email, optional name, device model, camera and storage setup, any workflow notes you submitted, and your agreement to the contact and offer terms. We used these details to select and invite testers, administer complimentary Pro access, and communicate about the beta and feedback. Applying did not subscribe you to a newsletter.</p>
       <p>Applications were stored privately using Cloudflare D1. Cloudflare Turnstile processed verification information, including network information, to prevent automated submissions. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s Privacy Policy</a>. We shared invitation email addresses with Apple when inviting testers to TestFlight. Apple administers TestFlight and App Store offer-code redemption under its own privacy terms. Form submissions are not published or sold, and the form gateway does not log their contents.</p>
       <p>We retain applications only as long as reasonably needed to recruit testers, administer access, and maintain necessary business records. For access, correction, or deletion, contact <a href="mailto:support@fieldbox.app">support@fieldbox.app</a>. Please do not include passwords, payment details, or private client information in your application.</p>
-    </section>
-
-    <section>
+    </section><section id="part-13">
       <h2>Creator Campaign Data</h2>
       <p>If you enroll in a Fieldbox creator campaign, we may collect the information you submit, including your name, email address, country, social-media profile links, content category, acceptance of campaign terms, published video links, and campaign feedback. We use this information to administer the specific campaign, send its creator brief and access instructions, review submitted content, determine campaign rewards, and request feedback.</p>
       <p>Creator campaign forms and response spreadsheets may be hosted by Google. Google processes those submissions as a service provider under its own <a href="https://policies.google.com/privacy">Privacy Policy</a>. Campaign data is not sold or used for behavioral advertising. We retain it only as long as reasonably needed to administer the campaign, deliver earned access, maintain appropriate business records, and resolve disputes, after which it is deleted or de-identified where practical.</p>
       <p>You may request access, correction, or deletion of your creator campaign information by contacting <a href="mailto:support@fieldbox.app">support@fieldbox.app</a>. Some records may be retained where required for legal, accounting, fraud-prevention, or dispute-resolution purposes.</p>
-    </section>
-
-    <section>
+    </section><section id="part-14">
       <h2>Security</h2>
       <p>Cloud credentials are stored in the iOS Keychain using device-only protection and are excluded from device backups. All cloud and telemetry communication uses HTTPS/TLS. Local file integrity is checked with SHA-256; cloud verification is provider-specific as described above.</p>
-    </section>
-
-    <section>
+    </section><section id="part-15">
       <h2>Children's Privacy</h2>
       <p>Fieldbox Backup is a professional tool intended for adults. We do not knowingly collect any information from children under 13.</p>
-    </section>
-
-    <section>
+    </section><section id="part-16">
       <h2>Changes to This Policy</h2>
       <p>If this policy changes materially, the updated version will be posted at this URL with a new effective date. Continued use of the app after changes constitutes acceptance.</p>
-    </section>
-
-    <section>
+    </section><section id="part-17">
       <h2>Contact</h2>
       <p>Questions about this privacy policy? Contact us at <a href="mailto:support@fieldbox.app">support@fieldbox.app</a>.</p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>
-      &copy; 2026 ZANZAN, LLC &nbsp;·&nbsp;
-      <a href="/">Fieldbox Backup</a> &nbsp;·&nbsp;
-      <a href="/faq.html">FAQ</a> &nbsp;·&nbsp;
-      <a href="/field-notes/">Field Notes</a> &nbsp;·&nbsp;
-      <a href="/pro.html">Pro</a> &nbsp;·&nbsp;
-      <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-      <a href="/terms.html">Terms</a> &nbsp;·&nbsp;
-      <a href="https://www.instagram.com/fieldbox.app/" rel="me noopener noreferrer" target="_blank">Instagram</a> &nbsp;·&nbsp;
-      <a href="mailto:support@fieldbox.app">Contact</a>
-    </p>
-  </footer>
-
-</body>
-</html>
+    </section></div></div></main><footer class="shell"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Fieldbox</a><a href="faq.html#devices">Compatibility</a><a href="faq-details.html">Verification</a><a href="field-notes/index.html">Guides</a><a href="faq.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@fieldbox.app">Contact</a></footer><script src="assets/menu.js"></script><script src="assets/site.js"></script></body></html>

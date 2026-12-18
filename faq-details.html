@@ -1,415 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How it works — Fieldbox Backup</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z' fill='none' stroke='%234f8ef7' stroke-width='11' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%234f8ef7'/%3E%3C/svg%3E">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:      #0a0a0b;
-      --surface: #141416;
-      --border:  #232327;
-      --text:    #f0f0f2;
-      --muted:   #8a8a90;
-      --accent:  #4f8ef7;
-      --green:   #2ecc71;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      padding: 40px 24px 0;
-      max-width: 680px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .wordmark {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      color: var(--text);
-      text-transform: uppercase;
-    }
-
-    .wordmark a { color: inherit; text-decoration: none; }
-
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-
-    .logo-mark { width: 30px; height: 30px; color: var(--accent); flex-shrink: 0; }
-
-    .logo-mark svg { width: 100%; height: 100%; display: block; }
-
-    .wordmark span {
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-      display: block;
-      margin-top: 2px;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--muted);
-      text-decoration: none;
-      margin-top: 24px;
-    }
-
-    .back-link:hover { color: var(--text); }
-
-    main {
-      flex: 1;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 40px 24px 80px;
-      width: 100%;
-    }
-
-    .label {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: clamp(26px, 5vw, 34px);
-      font-weight: 500;
-      letter-spacing: -0.3px;
-      margin-bottom: 16px;
-    }
-
-    .sub {
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 40px;
-      max-width: 56ch;
-    }
-
-    .toc-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 56px;
-    }
-
-    .toc-pill {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 7px 14px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .toc-pill:hover { color: var(--text); border-color: var(--accent); }
-
-    article.deep {
-      margin-bottom: 56px;
-      padding-top: 8px;
-      scroll-margin-top: 24px;
-    }
-
-    article.deep:last-of-type { margin-bottom: 0; }
-
-    .deep-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .deep-head svg {
-      width: 22px;
-      height: 22px;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .deep-head h2 {
-      font-size: 19px;
-      font-weight: 500;
-      letter-spacing: -0.2px;
-    }
-
-    article.deep p {
-      font-size: 15px;
-      line-height: 1.75;
-      color: var(--text);
-      margin-bottom: 14px;
-    }
-
-    article.deep p:last-of-type { margin-bottom: 0; }
-
-    article.deep strong { font-weight: 600; }
-
-    .step-list {
-      counter-reset: step;
-      list-style: none;
-      margin: 4px 0 18px 0;
-      padding: 0;
-    }
-
-    .step-list li {
-      counter-increment: step;
-      position: relative;
-      padding: 4px 0 4px 34px;
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .step-list li::before {
-      content: counter(step);
-      position: absolute;
-      left: 0;
-      top: 3px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .aside {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 2px solid var(--accent);
-      padding: 16px 18px;
-      border-radius: 4px;
-      margin: 18px 0;
-    }
-
-    .aside-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .aside p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.65;
-      margin: 0;
-    }
-
-    .rule {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0 0 56px;
-    }
-
-    .contact-block {
-      margin-top: 64px;
-      padding-top: 32px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .contact-block p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-
-    .cta {
-      display: inline-block;
-      background: var(--accent);
-      color: #06121f;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 12px 20px;
-      text-decoration: none;
-      border-radius: 4px;
-    }
-
-    .cta:hover { opacity: 0.9; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px;
-      text-align: center;
-    }
-
-    footer p { font-size: 12px; color: var(--muted); }
-
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-    }
-
-    footer a:hover { color: var(--text); }
-  </style>
-  <link rel="stylesheet" href="/site-shell.css">
-</head>
-<body>
-
-  <header class="site-header">
-    <a class="brand" href="/">
-      <div class="logo-mark">
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z" stroke="currentColor" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
-          <circle cx="50" cy="50" r="15" fill="currentColor"/>
-        </svg>
-      </div>
-      <div class="wordmark">
-        Fieldbox Backup
-        <span>3 · 2 · 1 Backup</span>
-      </div>
-    </a>
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="/">Home</a>
-      <a class="active" href="/faq.html" aria-current="page">How it works</a>
-      <a href="/field-notes/">Field Notes</a>
-      <a href="/pro.html">Pro</a>
-    </nav>
-  </header>
-
-  <main>
-    <p class="label">Under the hood, in plain language</p>
-    <h1>How Fieldbox verifies each copy</h1>
-    <p class="sub">The short answers on the FAQ page are the whole truth, just the short version. This page walks through the same things in more detail for anyone who wants to see exactly how each check works, without needing an engineering background to follow along.</p>
-
-    <div class="toc-row">
-      <a class="toc-pill" href="#verification">Verification</a>
-      <a class="toc-pill" href="#capture-date-naming">File naming</a>
-      <a class="toc-pill" href="#cloud-safety">Cloud confirmation</a>
-      <a class="toc-pill" href="#sharing">Shared accounts</a>
-      <a class="toc-pill" href="#interrupted">Interrupted transfers</a>
-    </div>
-
-    <article class="deep" id="verification">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How verification works"><title>How verification works · Fieldbox</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/location.css"><link rel="stylesheet" href="assets/site.css"><link rel="canonical" href="https://fieldbox.app/faq-details.html"></head><body id="top" class="verify"><main><div class="cover deephead"><header class="shell"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Fieldbox</a><nav id="links" aria-label="Main"><a href="features.html">Features</a><a class="howLink" href="index.html#how">How it works</a><a href="pro.html" >Fieldbox Pro</a><a href="index.html#pricing" >Pricing</a><a href="faq.html" >Support</a></nav><a class="get" href="https://apps.apple.com/us/app/fieldbox-backup/id6781406490">Get Fieldbox <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><button type="button" class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"></button></header><div class="shell heading"><div class="kicker">Inside Fieldbox</div><h1>How verification works</h1><p class="lead">What Fieldbox checks on your device, what a provider confirms and what your record can tell you.</p></div></div><div class="shell columns"><aside class="topics"><div class="kicker">On this page</div><a href="#verification">Local verification</a><a href="#capture-date-naming">File naming</a><a href="#cloud-safety">Cloud confirmation</a><a href="#sharing">Shared accounts</a><a href="#interrupted">Interrupted transfers</a><a href="#photos-evidence">Metadata and Photos</a><a href="#portable-records">Portable records</a></aside><div class="reading"><article class="deep" id="verification">
       <div class="deep-head">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        <h2>How verification works</h2>
-      </div>
-      <p>Think of it like a wax seal on a letter. The seal is made from the exact contents of what's inside, so if a single word changes, the seal no longer matches. Fieldbox does the same thing with a mathematical fingerprint (the technical name is SHA-256) instead of wax.</p>
-      <ol class="step-list">
-        <li>Fieldbox reads the file straight off your card and calculates its fingerprint.</li>
-        <li>It copies the file onto your device.</li>
-        <li>It reads the copy back and calculates the fingerprint again.</li>
-        <li>The two fingerprints are compared. If they match exactly, the file is marked verified. If they don't, Fieldbox retries the file once before flagging it as failed.</li>
-      </ol>
-      <p>This happens for every selected file in the transfer, not a sample. The green "all files verified" screen appears only after every selected file has been copied and its source and local fingerprints have been compared and matched. Files shown as already verified or deliberately excluded are accounted for separately.</p>
-    </article>
 
-    <hr class="rule">
-
-    <article class="deep" id="capture-date-naming">
+        <h2>Checking a copy on your device</h2></div><p>Fieldbox compares the contents of the two files. Matching filenames and sizes alone are insufficient.</p><ol><li>Fieldbox copies a selected file into a staging area on the device.</li><li>It calculates a SHA-256 value for the source and for the staged copy.</li><li>If those values match, the copy can enter the archive. A failed check triggers one retry. A file that fails again stays out of the archive.</li></ol><p>Already verified and deliberately excluded files are listed separately. Fieldbox never writes to your card.</p></article><article class="deep" id="capture-date-naming">
       <div class="deep-head">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
+
         <h2>Which date appears in a custom filename</h2>
       </div>
       <p>When a filename template includes Capture date, Fieldbox reads the camera's EXIF DateTimeOriginal from the verified file. That is the calendar date recorded by the camera when the image was made.</p>
       <p>Fieldbox does not silently substitute the import date or the file's modification or creation date. Those timestamps can describe when a file was copied, changed, or presented by a storage provider rather than when it was captured.</p>
       <p>If DateTimeOriginal is missing or unreadable, Capture date and its individual date tokens use <code>undated</code>. The original filename and extension remain available through the Original filename token.</p>
-    </article>
-
-    <hr class="rule">
-
-    <article class="deep" id="cloud-safety">
+    </article><article class="deep" id="cloud-safety">
       <div class="deep-head">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z"/></svg>
-        <h2>How Fieldbox confirms a cloud backup really landed</h2>
-      </div>
-      <p>Uploading a file and having the upload finish without an error isn't proof the file is intact, connections drop, bytes get corrupted along the way, and a naive app would show "done" anyway. Fieldbox records the strongest confirmation each provider can actually supply.</p>
-      <ol class="step-list">
-        <li><strong>Your device always checks the copy.</strong> Every local archive file is SHA-256 verified against the card before Fieldbox keeps it.</li>
-        <li><strong>Cloud checks depend on the provider.</strong> Fieldbox records a matching provider-reported checksum where one is available. Otherwise it records provider acceptance or object existence together with the expected stored size.</li>
-        <li><strong>Fieldbox checks back afterward.</strong> After an upload, Fieldbox asks the provider for the file's stored size and, where the provider supports it, its checksum. The app labels an upload receipt separately from cloud hash verification.</li>
-      </ol>
-      <p>A cloud backup only shows as upload-confirmed once the provider's available check passes for every file. The local archive records matching source and local SHA-256 values; cloud hash verification is called out only where the provider supplies a matching checksum.</p>
-      <div class="aside">
+
+        <h2>Checking a cloud copy</h2></div><p>Fieldbox asks the storage service about each uploaded file. Some providers supply a checksum that Fieldbox can compare. Others report that an object exists with the expected size. The app keeps these results separate.</p><p>A single provider must confirm the entire session for it to count as a complete copy. Backup Status shows the current recorded inventory. It cannot guarantee future availability.</p><div class="aside">
         <div class="aside-label">Why a file can take a few minutes to appear in your cloud provider's website</div>
         <p>A provider's web file browser can take time to display a newly uploaded object. Fieldbox checks that specific object using the confirmation method available from the provider and records the response separately from what may be visible in the provider's listing interface.</p>
       </div>
-    </article>
-
-    <hr class="rule">
-
-    <article class="deep" id="sharing">
+    </article><article class="deep" id="sharing">
       <div class="deep-head">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="9" r="3"/><path d="M2.5 19.5c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="8" r="2.3"/><path d="M14.8 13.6c.7-.2 1.4-.3 2.2-.3 2.8 0 5.1 2.2 5.5 5"/></svg>
+
         <h2>How shared cloud accounts stay organized</h2>
       </div>
       <p>Sharing one cloud login across a crew needs clear ownership boundaries. Fieldbox assigns each device its own top-level namespace and applies session-based controls when Cloud Browser is opened from a session.</p>
       <p>Separate device namespaces keep identical camera filenames from sharing the same cloud object path. A device can browse shared-account inventory, while deletion controls are limited to the current device's top-level area.</p>
       <p>This is FieldBox Core storage behavior, not a Pro feature. Within Fieldbox, deletion controls cannot remove another installation's top-level area.</p>
-    </article>
-
-    <hr class="rule">
-
-    <article class="deep" id="interrupted">
+    </article><article class="deep" id="interrupted">
       <div class="deep-head">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+
         <h2>What happens when a transfer is interrupted</h2>
       </div>
       <p>If you interrupt a transfer, close the app, unplug the reader, or lose power, Fieldbox preserves only the files that completed local verification.</p>
       <p>A file is promoted into the archive only after its local verification succeeds. After an interruption, Fieldbox records which files were verified and which still need attention. Nothing on the card is changed by the app, and verified files are not copied again when the transfer continues.</p>
       <p>The screen tells you how many files completed verification before the interruption. To continue, reconnect the source and choose it in Files. Fieldbox checks the recorded card identity, selected folder, current inventory, and per-file checkpoints before it resumes, then skips files whose completed checkpoints still match. You can also discard the interrupted transfer and its partial local files.</p>
-    </article>
-
-    <hr class="rule">
-
-    <article class="deep" id="photos-evidence">
+    </article><article class="deep" id="photos-evidence">
       <div class="deep-head"><h2>Your originals and the information that stays with them</h2></div>
       <p>Card imports keep the original file bytes unchanged, preserving the metadata already embedded in those files. That includes capture dates, camera settings, and location where present. Metadata preservation is included with Core and PRO. Separate sidecar files must also be included in the import to be copied.</p>
       <p>Photos App Offload copies the full-resolution resources Apple Photos supplies. When an edited version is available, the backup includes it and the original. An original held by Apple’s cloud service must download before Fieldbox can copy it; without that resource, the item is not marked complete.</p>
       <p>The package includes accessible album membership, dates, locations, favorite and hidden state, and a portable .fieldbox record. Shared Album media is copied at the quality Apple Photos supplies. Participants, comments, people, and Apple edit history are not reconstructed.</p>
       <p>These copies do not enter the card archive or contribute to a card session’s Backup Status. Supported packages can return media and supported album information to Photos. Removing items from Photos remains a separate user decision and may also remove them from a synced Apple Photos library.</p>
-    </article>
-
-    <hr class="rule">
-
-    <article class="deep" id="portable-records">
+    </article><article class="deep" id="portable-records">
       <div class="deep-head"><h2>What a portable record does and does not establish</h2></div>
       <p>A portable .fieldbox record carries session identity, paths, sizes, hashes, and recorded evidence so Fieldbox can import or reconcile the session. A restore downloads to staging and returns a file to the archive only when its SHA-256 matches the recorded source hash.</p>
-      <p>A self-issued device signature provides tamper evidence and signing-key continuity. The record describes observations made at a point in time. It does not certify that a copy still exists, establish trusted time, or provide external or legal authentication. Contact sheets and screenshots are visual references, not cryptographic evidence.</p>
-    </article>
-
-    <div class="contact-block">
-      <p>Have a question this page didn't answer?</p>
-      <a class="cta" href="mailto:support@fieldbox.app?subject=Fieldbox%20Backup%20question">Email us</a>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <p>
-      &copy; 2026 ZANZAN, LLC &nbsp;·&nbsp;
-      <a href="/">Fieldbox Backup</a> &nbsp;·&nbsp;
-      <a href="/faq.html">FAQ</a> &nbsp;·&nbsp;
-      <a href="/field-notes/">Field Notes</a> &nbsp;·&nbsp;
-      <a href="/pro.html">Pro</a> &nbsp;·&nbsp;
-      <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-      <a href="/terms.html">Terms</a> &nbsp;·&nbsp;
-      <a href="https://www.instagram.com/fieldbox.app/" rel="me noopener noreferrer" target="_blank">Instagram</a> &nbsp;·&nbsp;
-      <a href="mailto:support@fieldbox.app">Contact</a>
-    </p>
-  </footer>
-
-</body>
-</html>
+      <p>A device signature can reveal changes to a signed observation. Where available, App Attest can help check that an enrolled key for the expected app signed an assertion. This does not establish who made an image, trusted time, external certification or whether the files still exist. Screenshots and contact sheets are visual references only.</p>
+    </article><div class="help"><h2>Still have a question?</h2><a class="more" href="mailto:support@fieldbox.app">Email support <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></div></div></main><footer class="shell"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Fieldbox</a><a href="faq.html#devices">Compatibility</a><a href="faq-details.html">Verification</a><a href="field-notes/index.html">Guides</a><a href="faq.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@fieldbox.app">Contact</a></footer><script src="assets/menu.js"></script><script src="assets/site.js"></script></body></html>

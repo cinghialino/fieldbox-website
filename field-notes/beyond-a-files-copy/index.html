@@ -1,88 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Why Fieldbox is better than the Files app for backing up a camera card on an iPhone or iPad.">
-  <title>Why Fieldbox Is Better Than Copying a Card in Files | Field Notes</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z' fill='none' stroke='%234f8ef7' stroke-width='11' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%234f8ef7'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/field-notes/field-notes.css">
-  <link rel="stylesheet" href="/site-shell.css">
-  <!-- Product behavior reviewed against the current Fieldbox implementation on 2026-09-01. -->
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="/">
-      <div class="logo-mark">
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z" stroke="currentColor" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
-          <circle cx="50" cy="50" r="15" fill="currentColor"/>
-        </svg>
-      </div>
-      <div class="wordmark">Fieldbox Backup<span>3 · 2 · 1 Backup</span></div>
-    </a>
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="/">Home</a>
-      <a href="/faq.html">How it works</a>
-      <a class="active" href="/field-notes/" aria-current="page">Field Notes</a>
-      <a href="/pro.html">Pro</a>
-    </nav>
-  </header>
-
-  <main>
-    <a class="back-link" href="/field-notes/">← All Field Notes</a>
-    <header class="article-header">
-      <p class="label">Field Notes · Transfer design</p>
-      <h1>Why Fieldbox Is Better Than Copying a Card in Files</h1>
-      <p class="standfirst">Files can put a second folder on your iPhone or iPad. Fieldbox tells you whether the shoot was copied correctly and where the complete copies are now.</p>
-      <div class="meta"><span>Alessandro Casagli</span><span><time datetime="2026-09-01">September 1, 2026</time></span><span>4 min read</span></div>
-    </header>
-
-    <article class="article-body">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Compare a manual copy in Files with a Fieldbox import."><title>What a verified copy adds · Fieldbox</title><link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/base.css"><link rel="stylesheet" href="../../assets/location.css"><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/tour.css"><link rel="canonical" href="https://fieldbox.app/field-notes/beyond-a-files-copy/"></head><body id="top" class="guide"><main><div class="cover texthead"><header class="shell"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="">Fieldbox</a><nav id="links" aria-label="Main"><a href="../../features.html">Features</a><a class="howLink" href="../../index.html#how">How it works</a><a href="../../pro.html" >Fieldbox Pro</a><a href="../../index.html#pricing" >Pricing</a><a href="../../faq.html" >Support</a></nav><a class="get" href="https://apps.apple.com/us/app/fieldbox-backup/id6781406490">Get Fieldbox <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><button type="button" class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"></button></header><div class="shell heading"><div class="kicker"><a href="../index.html">← All guides</a></div><h1>What a verified copy adds</h1><p class="lead">Files can put a second folder on your iPhone or iPad. Fieldbox tells you whether the shoot was copied correctly and where the complete copies are now.</p><div class="meta"><span>Alessandro Casagli</span><span><time datetime="2026-09-01">September 1, 2026</time></span><span>4 min read</span></div></div></div><div class="shell columns"><aside class="topics"><div class="kicker">On this page</div><a href="#part-1">A file has to prove it copied correctly</a><a href="#part-2">The shoot stays together</a><a href="#part-3">The archive is separate from everyday file handling</a><a href="#part-4">One session can upload to several endpoints at once</a><a href="#part-5">Restoring a file is also verified</a></aside><div class="reading"><article class="article-body">
       <p>The Files app can copy a memory card. Connect a reader to an iPhone or iPad, choose the files, pick an endpoint, and let the copy run. What Files does not give me is a backup record for the shoot.</p>
       <p>After a long transfer, seeing a folder at the endpoint is not the answer I need. I want to know whether every file arrived, whether the copied bytes match the card, whether anything failed, and whether another complete copy exists somewhere else. I do not want to work that out by comparing folders, counting files, and opening several storage apps.</p>
       <p>That is why I built Fieldbox.</p>
 
       <p class="principle">Files completes a copy operation. Fieldbox accounts for the shoot.</p>
 
-      <h2>A file has to prove it copied correctly</h2>
+      <aside class="inApp"><div><div class="kicker">In the app</div><h3>Watch a copy progress</h3><p>The transfer screen shows the current file, the number verified so far and how much data has moved.</p><a class="more" href="../../features.html#import">Explore card backup <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div><button class="screen" aria-label="Enlarge demo screenshot"><span class="phone"><img width="1320" height="2868" src="../../assets/card-backup.png" alt="Watch a copy progress in the Fieldbox demo"></span></button></aside><h2 id="part-1">A file has to prove it copied correctly</h2>
       <p>Fieldbox does not put a file into its archive simply because a copy operation finished. It first copies the file into a staging area. It calculates a SHA-256 hash from the source and another from the staged copy, then compares them. Only a match is promoted into the archive.</p>
       <p>If the hashes do not match, Fieldbox retries the file once. If it still does not match, the file is reported as failed. There is no vague middle ground where a file appears to be present and the rest is left to assumption. Every attempted file gets an outcome.</p>
       <p>The original card remains untouched throughout the process. Fieldbox does not write to it, erase it, or format it. The card stays as one copy while the verified files become another copy on the device.</p>
 
-      <h2>The shoot stays together</h2>
+      <h2 id="part-2">The shoot stays together</h2>
       <p>A camera card is not just a pile of unrelated files. It represents a shoot, a day, or a part of a job. Fieldbox keeps that transfer together as a session, with its own identity, file manifest, and results.</p>
       <p>That matters as soon as there is more than one card or more than one endpoint. A folder name tells me where I put something. A Fieldbox session tells me what was selected, what copied, what matched, and what needs attention. I can return later without reconstructing the transfer from filenames and memory.</p>
 
-      <h2>The archive is separate from everyday file handling</h2>
+      <h2 id="part-3">The archive is separate from everyday file handling</h2>
       <p>Files is built for handling documents: browsing, moving, renaming, sharing, and deleting. Those are useful actions, but they are the opposite of what I want inside a backup archive.</p>
       <p>The Fieldbox archive is app-managed and cannot be edited in Files. That boundary keeps routine file handling away from the verified archive. When I need to use an image somewhere else, Fieldbox Pro can create a separate working copy for Photos, Files, or another app. It can also export a session to an attached USB-C drive for a client handoff. The archive remains the archive.</p>
 
-      <h2>One session can upload to several endpoints at once</h2>
+      <h2 id="part-4">One session can upload to several endpoints at once</h2>
       <p>With Fieldbox Pro, the same session can upload to multiple selected cloud or NAS locations concurrently. Each endpoint gets its own upload lane, so one provider does not have to finish before the next one starts. I can begin building separate offsite copies without sending the shoot through the same manual process again and again.</p>
       <p>Fieldbox tracks every endpoint independently. A failed or incomplete upload to one location does not erase the progress of another, and partial coverage is never presented as a complete offsite copy.</p>
       <p>The evidence depends on what each storage provider reports. Some providers return a checksum that Fieldbox can compare. Others confirm that the object exists with the expected size. Fieldbox shows the distinction instead of presenting every provider result as the same kind of proof.</p>
       <p>Backup Status brings the current inventory together. It shows whether the device still has every verified file and whether a complete session is confirmed on the configured endpoints. It is a view of the copies that exist now, not a certificate or a guarantee about the future.</p>
 
-      <h2>Restoring a file is also verified</h2>
+      <h2 id="part-5">Restoring a file is also verified</h2>
       <p>If a file has been removed from the device, Fieldbox can restore it from the original card or a confirmed provider. The returning file goes through staging again. It only re-enters the archive after its SHA-256 matches the source hash recorded for the session.</p>
       <p>That is the reason Fieldbox is better than copying a card in Files for this job. It does not stop when another folder exists. It verifies the transfer, keeps the shoot together, follows complete copies across endpoints, and applies the same check when a file comes back.</p>
       <p>Files moves files. Fieldbox tells me what happened to the shoot.</p>
-    </article>
-  </main>
-
-  <footer class="site-footer">
-    <p>
-      &copy; 2026 ZANZAN, LLC &nbsp;·&nbsp;
-      <a href="/">Fieldbox Backup</a> &nbsp;·&nbsp;
-      <a href="/faq.html">FAQ</a> &nbsp;·&nbsp;
-      <a href="/field-notes/">Field Notes</a> &nbsp;·&nbsp;
-      <a href="/pro.html">Pro</a> &nbsp;·&nbsp;
-      <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-      <a href="/terms.html">Terms</a> &nbsp;·&nbsp;
-      <a href="https://www.instagram.com/fieldbox.app/" rel="me noopener noreferrer" target="_blank">Instagram</a> &nbsp;·&nbsp;
-      <a href="mailto:support@fieldbox.app">Contact</a>
-    </p>
-  </footer>
-</body>
-</html>
+    </article><div class="next"><span class="kicker">Read next</span><a class="more" href="../a-backup-endpoint-is-not-a-client-handoff/index.html">Backup or client handoff? <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></div></div></main><footer class="shell"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="">Fieldbox</a><a href="../../faq.html#devices">Compatibility</a><a href="../../faq-details.html">Verification</a><a href="../index.html">Guides</a><a href="../../faq.html">Support</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="mailto:support@fieldbox.app">Contact</a></footer><dialog aria-label="Fieldbox demo screenshot"><div class="caption"><span>Fieldbox · Demo session</span><button type="button" aria-label="Close preview">×</button></div><img src="../../assets/card-backup.png" alt=""></dialog><script src="../../assets/menu.js"></script><script src="../../assets/site.js"></script></body></html>

@@ -1,54 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Why Fieldbox keeps photographic decisions and derived proofs separate from verified archive originals.">
-  <title>Decisions Change. Originals Do Not. — Field Notes</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z' fill='none' stroke='%234f8ef7' stroke-width='11' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%234f8ef7'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/field-notes/field-notes.css">
-  <link rel="stylesheet" href="/site-shell.css">
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="/"><div class="logo-mark"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z" stroke="currentColor" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="50" r="15" fill="currentColor"/></svg></div><div class="wordmark">Fieldbox Backup<span>3 · 2 · 1 Backup</span></div></a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/faq.html">How it works</a><a class="active" href="/field-notes/" aria-current="page">Field Notes</a><a href="/pro.html">Pro</a></nav>
-  </header>
-  <main>
-    <a class="back-link" href="/field-notes/">← All Field Notes</a>
-    <header class="article-header">
-      <p class="label">Field Notes · Review design</p>
-      <h1>Decisions Change. Originals Do Not.</h1>
-      <p class="standfirst">A photograph can move from unflagged to picked, receive four stars, lose a color tag, and become a client proof. None of those decisions should rewrite the verified archive original.</p>
-      <div class="meta"><span>Alessandro Casagli</span><span><time datetime="2026-10-16">October 16, 2026</time></span><span>5 min read</span></div>
-    </header>
-    <article class="article-body">
-      <p>The first review often happens while the location is still fresh in my mind. I remember which expression worked, which frame needs comparison, and which photograph the client noticed on the back of the camera. If I record those decisions in the field, I should not have to reconstruct all of them later.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Keep picks, ratings and proofs separate from the archive."><title>How to review without changing originals · Fieldbox</title><link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/base.css"><link rel="stylesheet" href="../../assets/location.css"><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/tour.css"><link rel="canonical" href="https://fieldbox.app/field-notes/decisions-change-originals-do-not/"></head><body id="top" class="guide"><main><div class="cover texthead"><header class="shell"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="">Fieldbox</a><nav id="links" aria-label="Main"><a href="../../features.html">Features</a><a class="howLink" href="../../index.html#how">How it works</a><a href="../../pro.html" >Fieldbox Pro</a><a href="../../index.html#pricing" >Pricing</a><a href="../../faq.html" >Support</a></nav><a class="get" href="https://apps.apple.com/us/app/fieldbox-backup/id6781406490">Get Fieldbox <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><button type="button" class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"></button></header><div class="shell heading"><div class="kicker"><a href="../index.html">← All guides</a></div><h1>How to review without changing originals</h1><p class="lead">A photograph can move from unflagged to picked, receive four stars, lose a color tag, and become a client proof. None of those decisions should rewrite the verified archive original.</p><div class="meta"><span>Alessandro Casagli</span><span><time datetime="2026-10-16">October 16, 2026</time></span><span>5 min read</span></div></div></div><div class="shell columns"><aside class="topics"><div class="kicker">On this page</div><a href="#part-1">Mutable decisions need their own identity</a><a href="#part-2">The first pass should travel with the session</a><a href="#part-3">A proof is a new output, not a smaller original</a><a href="#part-4">Delivery should preserve the distinction</a><a href="#part-5">The workflow moves forward without blurring the record</a></aside><div class="reading"><article class="article-body">
+      <p>The first review often happens while the location is still fresh in my mind. I remember which expression worked, which frame needs comparison, and which photograph the client noticed on the back of the camera. If I record those decisions on location, I should not have to reconstruct all of them later.</p>
       <p>Those decisions are useful, but they are not part of the original photograph. A rating can change. A color can mean something different on the next job. A reject can become a pick after another look. The copied camera file and the SHA-256 evidence recorded during backup have a different role.</p>
       <p class="principle">The archive preserves what was copied. The review records what we currently think about it.</p>
 
-      <h2>Mutable decisions need their own identity</h2>
+      <aside class="inApp"><div><div class="kicker">In the app</div><h3>Mark your picks</h3><p>Select several frames, then flag, rate or color-tag them together in Pro. Fieldbox saves the decisions separately.</p><a class="more" href="../../features.html#review">Explore photo review <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div><button class="screen" aria-label="Enlarge demo screenshot"><span class="phone"><img width="1320" height="2868" src="../../assets/selections-dark.png" alt="Mark your picks in the Fieldbox demo"></span></button></aside><h2 id="part-1">Mutable decisions need their own identity</h2>
       <p>Fieldbox stores picks, rejects, star ratings, and named color tags separately from archive bytes. Decisions belong to a specific occurrence in a specific session. A repeated filename on another card is not assumed to be the same photograph.</p>
       <p>This lets the session support batch changes, filtering, comparison, undo, and later revisions without changing the verified original. The photograph can remain exactly as copied while its working meaning evolves.</p>
 
-      <h2>The first pass should travel with the session</h2>
+      <h2 id="part-2">The first pass should travel with the session</h2>
       <p>Fieldbox can publish supported decisions to a session endpoint and read later changes back. Supported image formats can also use selection-only XMP sidecars for stars and named colors. The original media file remains untouched.</p>
       <p>Synchronization is not permission to guess. If Fieldbox sees different choices, it presents the alternatives. It can recommend the newer choice when the recorded order is clear. When it cannot establish an order, the photographer chooses.</p>
       <p>Desktop applications must be configured to read and write the applicable sidecars to participate. Fieldbox does not claim that every editor or file format has the same metadata behavior.</p>
 
-      <h2>A proof is a new output, not a smaller original</h2>
+      <h2 id="part-3">A proof is a new output, not a smaller original</h2>
       <p>Fieldbox Pro can create sized sRGB JPEG proofs from selected photographs. A proof may include text or logo watermarking and may omit source photo metadata by default. RAW proofs use the preview available inside the RAW file; Fieldbox does not reconstruct adjustments made in a desktop editor.</p>
       <p>The proof package records what was selected and what Fieldbox generated. Its output hashes describe the generated files. They do not replace the source hashes or turn the proofs into archive copies.</p>
 
-      <h2>Delivery should preserve the distinction</h2>
+      <h2 id="part-4">Delivery should preserve the distinction</h2>
       <p>A contact sheet is a visual overview. A JPEG proof is a derived review file. A working copy is prepared for another application. External Drive Handoff copies verified archive originals. Giving each output a clear name keeps the recipient from having to infer what they received.</p>
       <p>The same separation protects Backup Status. A proof package on the same device is useful, but it is not another independent copy of the verified session and does not count as offsite storage.</p>
 
-      <h2>The workflow moves forward without blurring the record</h2>
-      <p>Fieldbox began with verified field backup. Review and delivery extend that workflow because they use the session that already exists. They do not change the rule at the center of the archive.</p>
+      <h2 id="part-5">The workflow moves forward without blurring the record</h2>
+      <p>Fieldbox began with verified card backup. Review and delivery extend that workflow because they use the session that already exists. They do not change the rule at the center of the archive.</p>
       <p>Selections can change. Proofs can be regenerated. Client needs can evolve. The verified originals remain the reference point.</p>
-    </article>
-  </main>
-  <footer class="site-footer"><p>&copy; 2026 ZANZAN, LLC &nbsp;·&nbsp; <a href="/">Fieldbox Backup</a> &nbsp;·&nbsp; <a href="/faq.html">FAQ</a> &nbsp;·&nbsp; <a href="/field-notes/">Field Notes</a> &nbsp;·&nbsp; <a href="/pro.html">Pro</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms</a> &nbsp;·&nbsp; <a href="mailto:support@fieldbox.app">Contact</a></p></footer>
-</body>
-</html>
+    </article><div class="next"><span class="kicker">Read next</span><a class="more" href="../the-source-remains-untouched/index.html">What happens to your memory card <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></div></div></main><footer class="shell"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="">Fieldbox</a><a href="../../faq.html#devices">Compatibility</a><a href="../../faq-details.html">Verification</a><a href="../index.html">Guides</a><a href="../../faq.html">Support</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="mailto:support@fieldbox.app">Contact</a></footer><dialog aria-label="Fieldbox demo screenshot"><div class="caption"><span>Fieldbox · Demo session</span><button type="button" aria-label="Close preview">×</button></div><img src="../../assets/selections-dark.png" alt=""></dialog><script src="../../assets/menu.js"></script><script src="../../assets/site.js"></script></body></html>

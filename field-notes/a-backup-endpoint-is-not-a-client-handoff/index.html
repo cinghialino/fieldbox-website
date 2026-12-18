@@ -1,50 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Why Fieldbox treats a reusable backup endpoint and a client handoff as two different jobs.">
-  <title>A Backup Endpoint Is Not a Client Handoff — Field Notes</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z' fill='none' stroke='%234f8ef7' stroke-width='11' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%234f8ef7'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/field-notes/field-notes.css">
-  <link rel="stylesheet" href="/site-shell.css">
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="/"><div class="logo-mark"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29 Z" stroke="currentColor" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="50" r="15" fill="currentColor"/></svg></div><div class="wordmark">Fieldbox Backup<span>3 · 2 · 1 Backup</span></div></a>
-    <nav class="site-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/faq.html">How it works</a><a class="active" href="/field-notes/" aria-current="page">Field Notes</a><a href="/pro.html">Pro</a></nav>
-  </header>
-  <main>
-    <a class="back-link" href="/field-notes/">← All Field Notes</a>
-    <header class="article-header">
-      <p class="label">Field Notes · Copy design</p>
-      <h1>A Backup Endpoint Is Not a Client Handoff</h1>
-      <p class="standfirst">The same drive can be used for two different jobs. Fieldbox keeps those jobs separate so the status of a backup does not get confused with a package made for someone else.</p>
-      <div class="meta"><span>Alessandro Casagli</span><span><time datetime="2026-10-16">October 16, 2026</time></span><span>4 min read</span></div>
-    </header>
-    <article class="article-body">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Understand the two ways to use an external drive."><title>Backup or client handoff? · Fieldbox</title><link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../assets/base.css"><link rel="stylesheet" href="../../assets/location.css"><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/tour.css"><link rel="canonical" href="https://fieldbox.app/field-notes/a-backup-endpoint-is-not-a-client-handoff/"></head><body id="top" class="guide"><main><div class="cover texthead"><header class="shell"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="">Fieldbox</a><nav id="links" aria-label="Main"><a href="../../features.html">Features</a><a class="howLink" href="../../index.html#how">How it works</a><a href="../../pro.html" >Fieldbox Pro</a><a href="../../index.html#pricing" >Pricing</a><a href="../../faq.html" >Support</a></nav><a class="get" href="https://apps.apple.com/us/app/fieldbox-backup/id6781406490">Get Fieldbox <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><button type="button" class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"></button></header><div class="shell heading"><div class="kicker"><a href="../index.html">← All guides</a></div><h1>Backup or client handoff?</h1><p class="lead">The same drive can be used for two different jobs. Fieldbox keeps those jobs separate so the status of a backup does not get confused with a package made for someone else.</p><div class="meta"><span>Alessandro Casagli</span><span><time datetime="2026-10-16">October 16, 2026</time></span><span>4 min read</span></div></div></div><div class="shell columns"><aside class="topics"><div class="kicker">On this page</div><a href="#part-1">A reusable endpoint belongs to the backup workflow</a><a href="#part-2">A handoff belongs to the delivery workflow</a><a href="#part-3">The interface should make the intention clear</a><a href="#part-4">Copy accounting depends on independence</a></aside><div class="reading"><article class="article-body">
       <p>A photographer can connect an SSD for an additional backup copy and connect another SSD five minutes later because a client needs the files. Both actions move files onto attached storage. They do not mean the same thing.</p>
       <p>The first drive is part of the photographer’s copy plan. It may stay connected across sessions, receive new verified files, and appear in the current inventory. The second is a delivery. It leaves the photographer’s control and begins somebody else’s workflow.</p>
       <p class="principle">A backup endpoint answers where another current copy is kept. A handoff answers what is being delivered, to whom, and in what form.</p>
 
-      <h2>A reusable endpoint belongs to the backup workflow</h2>
+      <aside class="inApp"><div><div class="kicker">In the app</div><h3>Deliver a session</h3><p>In Pro, use External Drive Handoff for the client’s drive. Choose whether to include a transfer report with the files.</p><a class="more" href="../../features.html#deliver">Explore delivery <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div><button class="screen" aria-label="Enlarge demo screenshot"><span class="phone"><img width="1320" height="2868" src="../../assets/tour-usb.png" alt="Deliver a session in the Fieldbox demo"></span></button></aside><h2 id="part-1">A reusable endpoint belongs to the backup workflow</h2>
       <p>Fieldbox can save an authorized folder on a connected USB drive or SSD as an endpoint. When a session is assigned to it, Fieldbox copies the verified archive files and checks the written bytes against the archive’s recorded SHA-256 values.</p>
       <p>The endpoint remains attached to the session’s copy inventory. If two configured folders sit on the same physical drive, Fieldbox may show both folders, but it does not count them as two independently usable copies. A different path does not create another device.</p>
       <p>An attached drive is also a local copy. Its existence does not automatically satisfy the offsite part of Fieldbox’s Backup Status.</p>
 
-      <h2>A handoff belongs to the delivery workflow</h2>
+      <h2 id="part-2">A handoff belongs to the delivery workflow</h2>
       <p>External Drive Handoff is a Pro action for copying one verified session or several sessions to a drive for a client, editor, or collaborator. It copies verified archive originals. It does not turn proof JPEGs into originals or treat the delivery drive as an offsite provider.</p>
       <p>The distinction matters because a handoff may be renamed, reorganized, copied again, or taken away. Fieldbox can describe what it placed on the drive at delivery time. It cannot claim that the recipient will preserve that state afterward.</p>
 
-      <h2>The interface should make the intention clear</h2>
+      <h2 id="part-3">The interface should make the intention clear</h2>
       <p>A connected drive should not force the photographer to infer which feature to use. “Add endpoint” means the folder will participate in the session’s ongoing backup workflow. “External Drive Handoff” means Fieldbox will prepare verified originals for delivery.</p>
       <p>That separation also keeps the Pro value understandable. A drive endpoint helps build another current copy. USB Transfer is the production handoff workflow for one or more sessions. Similar hardware, different intention.</p>
 
-      <h2>Copy accounting depends on independence</h2>
+      <h2 id="part-4">Copy accounting depends on independence</h2>
       <p>Fieldbox evaluates current copies by location and recorded evidence, not by counting folder names. Two folders on one SSD remain one physical storage location. A cloud provider that holds only part of a session remains partial even if another provider holds the missing files.</p>
       <p>This is why the difference between endpoint and handoff cannot be cosmetic. Clear language protects the meaning of the session inventory. It tells the photographer which storage is participating in the backup and which files were prepared to leave it.</p>
-    </article>
-  </main>
-  <footer class="site-footer"><p>&copy; 2026 ZANZAN, LLC &nbsp;·&nbsp; <a href="/">Fieldbox Backup</a> &nbsp;·&nbsp; <a href="/faq.html">FAQ</a> &nbsp;·&nbsp; <a href="/field-notes/">Field Notes</a> &nbsp;·&nbsp; <a href="/pro.html">Pro</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms</a> &nbsp;·&nbsp; <a href="mailto:support@fieldbox.app">Contact</a></p></footer>
-</body>
-</html>
+    </article><div class="next"><span class="kicker">Read next</span><a class="more" href="../decisions-change-originals-do-not/index.html">How to review without changing originals <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></div></div></main><footer class="shell"><a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="">Fieldbox</a><a href="../../faq.html#devices">Compatibility</a><a href="../../faq-details.html">Verification</a><a href="../index.html">Guides</a><a href="../../faq.html">Support</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="mailto:support@fieldbox.app">Contact</a></footer><dialog aria-label="Fieldbox demo screenshot"><div class="caption"><span>Fieldbox · Demo session</span><button type="button" aria-label="Close preview">×</button></div><img src="../../assets/tour-usb.png" alt=""></dialog><script src="../../assets/menu.js"></script><script src="../../assets/site.js"></script></body></html>
